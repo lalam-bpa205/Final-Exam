@@ -1,0 +1,50 @@
+﻿@model List<Category>
+<div>
+    <a class="btn btn-primary" asp-controller="Category" asp-action="Create">Create Category</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Delete Status</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Category category in Model)
+            {
+                <tr>
+                    <th scope="row">@category.Id</th>
+                    <td>@category.Name</td>
+                    <td>
+                        @if (!category.IsDeleted)
+                        {
+                            <span class="text-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">InActive</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!category.IsDeleted)
+                        {
+                            <form asp-controller="Category" asp-action="Delete" asp-route-id="@category.Id">
+                                <button class="btn btn-danger">Delete</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Category" asp-action="Restore" asp-route-id="@category.Id">
+                                <button class="btn btn-success">Restore</button>
+                            </form>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-warning" asp-controller="Category" asp-action="Update" asp-route-id="@category.Id">Update</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

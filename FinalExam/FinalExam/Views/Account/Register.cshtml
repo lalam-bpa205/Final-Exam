@@ -1,0 +1,40 @@
+﻿@model RegisterVM
+<div class="container" style="padding-top:200px">
+    <form asp-controller="Account" asp-action="Register" method="post">
+        <div asp-validation-summary="All"></div>
+        <div class="form-group">
+            <label for="exampleInputEmail1">UserName</label>
+            <input asp-for="UserName" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter UserName...">
+            <span class="text-primary" asp-validation-for="UserName"></span>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputEmail1">Name</label>
+            <input asp-for="Name" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter Name...">
+            <span class="text-primary" asp-validation-for="Name"></span>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputEmail1">Surname</label>
+            <input asp-for="Surname" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter Surname...">
+            <span class="text-primary" asp-validation-for="Surname"></span>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputEmail1">Email address</label>
+            <input asp-for="Email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+            <span class="text-primary" asp-validation-for="Email"></span>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputPassword1">Password</label>
+            <input asp-for="Password" type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+            <span class="text-primary" asp-validation-for="Password"></span>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputPassword1">Confirm Password</label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" id="exampleInputPassword1" placeholder="ConfirmPassword">
+            <span class="text-primary" asp-validation-for="ConfirmPassword"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+    <div class="container">
+        <p>Already have an account?<a asp-controller="Account" asp-action="Login">Login</a></p>
+    </div>
+</div>

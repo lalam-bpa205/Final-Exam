@@ -1,0 +1,15 @@
+﻿@model Product
+<div>
+    <div>
+        <img height="200px weight=200px" src="~/uploads/products/@Model.ImageUrl"/>
+    </div>
+    <div>
+        <h2>@Model.Name</h2>
+    </div>
+    <div>
+        <p>@Model.Category.Name</p>
+    </div>
+    <div>
+        <p>@Model.Description</p>
+    </div>
+</div>
